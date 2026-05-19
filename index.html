@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <!-- ============================================================
+       META & SEO
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luna Franconi — Psicologa Clinica</title>
+  <meta name="description" content="Luna Franconi, Psicologa Clinica. Supporto psicologico individuale, percorsi di crescita personale e cura del benessere mentale." />
+
+  <!-- ============================================================
+       FONT — Google Fonts CDN (no installazione richiesta)
+       • Cormorant Garamond: serif elegante per i titoli
+       • Jost: sans-serif leggibile per il corpo testo
+  ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+       STILI — file esterno
+       Tutti i colori, font e layout sono in css/style.css
+  ============================================================ -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ================================================================
+       NAVIGAZIONE — sticky in alto
+       I link href="#id" scorrono fluidamente alle sezioni della pagina.
+  ================================================================ -->
+  <nav class="nav" role="navigation" aria-label="Navigazione principale">
+    <div class="nav__inner">
+
+      <!--
+        ✏️ LOGO NAVBAR
+        Cambia src="assets/logo-navbar.png" con il percorso del tuo file.
+        Le dimensioni si controllano in css/style.css → .nav__logomark { height: ... }
+      -->
+      <a href="#hero" class="nav__brand">
+        <img
+          class="nav__logomark"
+          src="assets/logo-navbar.png"
+          alt="Logo Luna Franconi"
+        />
+        Luna Franconi
+      </a>
+
+      <!-- Pulsante hamburger — visibile solo su mobile -->
+      <button class="nav__toggle" id="navToggle" aria-label="Apri menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Voci di menu -->
+      <ul class="nav__links" id="navLinks" role="list">
+        <li><a href="#chi-sono">Chi sono</a></li>
+        <li><a href="#ambiti">Ambiti</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#contatti">Contatti</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+
+  <!-- ================================================================
+       HERO — prima sezione "above the fold"
+  ================================================================ -->
+  <section id="hero" class="hero" aria-label="Presentazione">
+
+    <div class="hero__text">
+
+      <!-- ✏️ Modifica nome e titolo professionale -->
+      <h1 class="hero__name">Luna<br>Franconi</h1>
+      <p class="hero__title">Psicologa Clinica</p>
+
+      <!-- ✏️ Modifica la frase di accoglienza -->
+      <p class="hero__tagline">
+        Uno spazio di ascolto autentico, dove prendersi cura
+        di sé diventa un atto di coraggio.
+      </p>
+
+      <a href="#contatti" class="btn">Prenota un colloquio</a>
+    </div>
+
+    <!--
+      ✏️ IMMAGINE HERO (grande, a destra)
+      Cambia src="assets/foto-hero.jpg" con il percorso del tuo file.
+      Le dimensioni si controllano in css/style.css → .hero__logo { width: clamp(...) }
+    -->
+    <img
+      class="hero__logo"
+      src="assets/foto-hero.jpg"
+      alt="Logo Luna Franconi — disegno a tratto di occhio e bocca"
+    />
+
+  </section>
+
+
+  <!-- ================================================================
+       CHI SONO — biografia
+  ================================================================ -->
+  <section id="chi-sono" class="section section--alt" aria-label="Chi sono">
+    <div class="container">
+
+      <header class="section__header fade-in">
+        <h2 class="section__title">Chi <em>sono</em></h2>
+      </header>
+
+      <!-- ✏️ Modifica il testo biografico -->
+      <div class="bio__text fade-in">
+        <p>
+          Sono Luna Franconi, psicologa clinica con una formazione orientata
+          alla relazione terapeutica e all'ascolto profondo. Il mio lavoro nasce
+          dalla convinzione che ogni persona porti in sé le risorse necessarie
+          per affrontare le proprie difficoltà.
+        </p>
+        <p>
+          Accompagno adulti e giovani adulti in percorsi individuali di supporto
+          psicologico, con particolare attenzione alle tematiche legate all'umore,
+          all'ansia, alle relazioni interpersonali e alla crescita personale.
+        </p>
+        <p>
+          Il setting terapeutico che propongo si fonda su un clima di fiducia e
+          rispetto reciproco: uno spazio protetto in cui le emozioni possono
+          trovare voce senza giudizio.
+        </p>
+      </div>
+
+      <!--
+        ✏️ FORMAZIONE (opzionale)
+        Per mostrare il percorso formativo, rimuovi i commenti
+        attorno al blocco .bio__grid e .bio__formation qui sotto.
+      -->
+      <!--
+      <div class="bio__grid">
+        <div class="bio__text"> ... il testo bio va qui ... </div>
+        <div class="bio__formation fade-in">
+          <ul class="bio__education" aria-label="Formazione">
+            <li>
+              <span class="bio__year">2023</span>
+              <div>
+                <div class="bio__degree">Specializzazione in Psicoterapia Cognitivo-Comportamentale</div>
+                <div class="bio__school">Nome istituto</div>
+              </div>
+            </li>
+            <li>
+              <span class="bio__year">2020</span>
+              <div>
+                <div class="bio__degree">Laurea Magistrale in Psicologia Clinica e della Salute</div>
+                <div class="bio__school">Università degli Studi — inserire ateneo</div>
+              </div>
+            </li>
+            <li>
+              <span class="bio__year">2018</span>
+              <div>
+                <div class="bio__degree">Laurea Triennale in Scienze e Tecniche Psicologiche</div>
+                <div class="bio__school">Università degli Studi — inserire ateneo</div>
+              </div>
+            </li>
+            <li>
+              <span class="bio__year">Iscr.</span>
+              <div>
+                <div class="bio__degree">Iscritta all'Ordine degli Psicologi</div>
+                <div class="bio__school">Regione Lazio — N. inserire numero iscrizione</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      -->
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       CITAZIONE — break visivo tra sezioni
+  ================================================================ -->
+  <div class="quote-section fade-in" aria-label="Citazione">
+    <!-- ✏️ Modifica la citazione con una che ti rappresenta -->
+    <blockquote>
+      "La psicologia non risponde alla domanda su come si dovrebbe
+      essere, ma aiuta a capire chi si è già."
+    </blockquote>
+    <cite>— Luna Franconi</cite>
+  </div>
+
+
+  <!-- ================================================================
+       AMBITI DI INTERVENTO — griglia di specializzazioni
+  ================================================================ -->
+  <section id="ambiti" class="section" aria-label="Ambiti di intervento">
+    <div class="container">
+
+      <header class="section__header fade-in">
+        <span class="section__label">Specializzazioni</span>
+        <h2 class="section__title">Ambiti di <em>intervento</em></h2>
+      </header>
+
+      <!--
+        ✏️ CARD AMBITI
+        Aggiungi o rimuovi blocchi <article class="area-card">
+        aggiornando il numero progressivo.
+      -->
+      <div class="areas__grid">
+
+        <article class="area-card fade-in">
+          <div class="area-card__num">01</div>
+          <h3 class="area-card__title">Ansia e Stress</h3>
+          <p class="area-card__desc">
+            Attacchi di panico, ansia generalizzata, fobie specifiche
+            e gestione dello stress quotidiano.
+          </p>
+        </article>
+
+        <article class="area-card fade-in">
+          <div class="area-card__num">02</div>
+          <h3 class="area-card__title">Umore e Depressione</h3>
+          <p class="area-card__desc">
+            Tristezza persistente, umore basso, perdita di motivazione
+            e supporto nei momenti di crisi.
+          </p>
+        </article>
+
+        <article class="area-card fade-in">
+          <div class="area-card__num">03</div>
+          <h3 class="area-card__title">Relazioni Interpersonali</h3>
+          <p class="area-card__desc">
+            Difficoltà nelle relazioni affettive, conflitti familiari,
+            elaborazione di separazioni e lutti.
+          </p>
+        </article>
+
+        <article class="area-card fade-in">
+          <div class="area-card__num">04</div>
+          <h3 class="area-card__title">Crescita Personale</h3>
+          <p class="area-card__desc">
+            Autostima, gestione delle emozioni, sviluppo delle risorse
+            personali e orientamento nelle scelte di vita.
+          </p>
+        </article>
+
+        <article class="area-card fade-in">
+          <div class="area-card__num">05</div>
+          <h3 class="area-card__title">Transizioni di Vita</h3>
+          <p class="area-card__desc">
+            Cambiamenti lavorativi, trasferimenti, maternità/paternità,
+            pensionamento e altre soglie esistenziali.
+          </p>
+        </article>
+
+        <article class="area-card fade-in">
+          <div class="area-card__num">06</div>
+          <h3 class="area-card__title">Supporto Online</h3>
+          <p class="area-card__desc">
+            Colloqui in videochiamata per chi non può recarsi in studio
+            o preferisce la comodità del proprio spazio.
+          </p>
+        </article>
+
+      </div><!-- fine .areas__grid -->
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       STUDIO — mappa + informazioni
+  ================================================================ -->
+  <section id="studio" class="section section--alt" aria-label="Lo studio">
+    <div class="container">
+
+      <header class="section__header fade-in">
+        <span class="section__label">Dove trovarmi</span>
+        <h2 class="section__title">Lo <em>studio</em></h2>
+      </header>
+
+      <!--
+        ✏️ MAPPA GOOGLE MAPS
+        1. Vai su maps.google.com e cerca l'indirizzo dello studio
+        2. Clicca "Condividi" → "Incorpora una mappa"
+        3. Copia il valore dell'attributo src e incollalo qui sotto
+      -->
+      <div class="map-container fade-in">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1048.434107843328!2d12.489592727630786!3d41.99127240605221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f665142f5f253%3A0x58aed72726e027a4!2sVia%20del%20Labaro%2C%2082%2C%2000188%20Roma%20RM!5e0!3m2!1sit!2sit!4v1778418323706!5m2!1sit!2sit"
+          title="Mappa dello studio — Roma"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- ✏️ Modifica indirizzo e orari -->
+      <div class="studio-info fade-in">
+
+        <div class="studio-info__item">
+          <div class="studio-info__label">Indirizzo</div>
+          <div class="studio-info__value">Via _________, 00<br>Roma (RM)</div>
+        </div>
+
+        <div class="studio-info__item">
+          <div class="studio-info__label">Orari</div>
+          <div class="studio-info__value">Lun–Ven<br>9:00 – 19:00</div>
+        </div>
+
+        <div class="studio-info__item">
+          <div class="studio-info__label">Colloquio online</div>
+          <div class="studio-info__value">Disponibile<br>su appuntamento</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       CONTATTI — form + dati di contatto
+  ================================================================ -->
+  <section id="contatti" class="section" aria-label="Contatti">
+    <div class="container">
+
+      <header class="section__header fade-in">
+        <span class="section__label">Inizia il percorso</span>
+        <h2 class="section__title">Scrivimi o <em>chiamami</em></h2>
+      </header>
+
+      <div class="contact__grid">
+
+        <!-- Colonna sinistra: dati di contatto -->
+        <div class="contact__info fade-in">
+
+          <!-- ✏️ Modifica numero di telefono -->
+          <div class="contact__item">
+            <div class="contact__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.88 2.38 2 2 0 012.87.18h3a2 2 0 012 1.72c.13 1 .36 1.98.7 2.91a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1-1.06a2 2 0 012.11-.45c.93.34 1.91.57 2.91.7a2 2 0 011.72 2.02z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact__item-label">Telefono</div>
+              <div class="contact__item-value">
+                <a href="tel:+393476420052">+39 347 642 0052</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✏️ Modifica email -->
+          <div class="contact__item">
+            <div class="contact__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="M2 7l10 7 10-7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact__item-label">Email</div>
+              <div class="contact__item-value">
+                <a href="mailto:lunafranconi64@gmail.com">lunafranconi64@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✏️ Modifica sede -->
+          <div class="contact__item">
+            <div class="contact__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact__item-label">Studio</div>
+              <div class="contact__item-value">Roma (RM)</div>
+            </div>
+          </div>
+
+        </div><!-- fine .contact__info -->
+
+
+        <!-- Colonna destra: form -->
+        <div class="fade-in">
+
+          <!-- Messaggio di conferma (appare dopo l'invio) -->
+          <div class="form__feedback" id="formFeedback" role="alert">
+            ✓ Grazie per il tuo messaggio! Ti risponderò al più presto.
+          </div>
+
+          <!--
+            ✏️ FORM — per l'invio reale vedi js/main.js sezione 4.
+            Opzione rapida: aggiungi action="https://formspree.io/f/TUO_ID"
+            e rimuovi l'event listener in main.js.
+          -->
+          <form class="form" id="contactForm" novalidate>
+
+            <div class="form__row">
+              <div class="form__group">
+                <label class="form__label" for="nome">Nome *</label>
+                <input class="form__field" type="text" id="nome" name="nome"
+                       placeholder="Il tuo nome" required autocomplete="given-name" />
+              </div>
+              <div class="form__group">
+                <label class="form__label" for="email">Email *</label>
+                <input class="form__field" type="email" id="email" name="email"
+                       placeholder="nome@esempio.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="motivo">Come posso aiutarti?</label>
+              <!-- ✏️ Aggiungi / rimuovi opzioni -->
+              <select class="form__field" id="motivo" name="motivo">
+                <option value="" disabled selected>Seleziona un'area</option>
+                <option value="ansia">Ansia e stress</option>
+                <option value="umore">Umore e depressione</option>
+                <option value="relazioni">Relazioni</option>
+                <option value="crescita">Crescita personale</option>
+                <option value="online">Colloquio online</option>
+                <option value="altro">Altro</option>
+              </select>
+            </div>
+
+            <div class="form__group">
+              <label class="form__label" for="messaggio">Messaggio *</label>
+              <textarea class="form__field" id="messaggio" name="messaggio"
+                        placeholder="Raccontami brevemente cosa ti porta a cercare supporto..."
+                        required></textarea>
+            </div>
+
+            <div class="form__check">
+              <input type="checkbox" id="privacy" name="privacy" required />
+              <label for="privacy">
+                Ho letto e accetto la
+                <!-- Link alla pagina Privacy Policy -->
+                <a href="privacy-policy.html" target="_blank">Privacy Policy</a>.
+                I dati saranno trattati ai sensi del GDPR (Reg. UE 2016/679).
+              </label>
+            </div>
+
+            <button type="submit" class="btn">Invia il messaggio</button>
+
+          </form>
+        </div>
+
+      </div><!-- fine .contact__grid -->
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__logo">Luna Franconi</div>
+      <!-- ✏️ Aggiorna numero iscrizione albo e P.IVA -->
+      <p class="footer__copy">
+        Psicologa Clinica — Iscritta all'Ordine degli Psicologi del Lazio<br>
+        N. iscrizione: _________ — P.IVA: _________<br>
+        &copy; <span id="currentYear"></span> Luna Franconi. Tutti i diritti riservati.
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       SCRIPT — caricato in fondo per non bloccare il rendering
+  ================================================================ -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

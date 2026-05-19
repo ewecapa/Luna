@@ -1,0 +1,8 @@
+# Dipendenze — si reinstallano con "npm install"
+node_modules/
+
+# Variabili d'ambiente — contengono credenziali, non vanno su Git
+.env
+
+# File di sistema macOS
+.DS_Store

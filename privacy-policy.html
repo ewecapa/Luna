@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <!-- ============================================================
+       META & SEO
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Luna Franconi, Psicologa Clinica</title>
+  <meta name="description" content="Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR)." />
+
+  <!-- Stessi font del sito principale -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Stili globali del sito (colori, font, navbar, footer) -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* ----------------------------------------------------------------
+       Stili specifici della pagina Privacy Policy
+       Tutto il resto (colori, font, navbar) viene da css/style.css
+    ---------------------------------------------------------------- */
+
+    /* Intestazione pagina — hero compatto senza immagine */
+    .pp-hero {
+      padding:    clamp(48px, 6vw, 80px) clamp(20px, 5vw, 40px) 0;
+      max-width:  var(--container-max);
+      margin:     0 auto;
+    }
+
+    .pp-hero__label {
+      display:        block;
+      font-size:      0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color:          var(--color-mint-deep);
+      margin-bottom:  12px;
+    }
+
+    .pp-hero__title {
+      font-family: var(--font-display);
+      font-size:   clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color:       var(--color-ink);
+      margin-bottom: 16px;
+    }
+
+    .pp-hero__meta {
+      font-size:  0.82rem;
+      color:      var(--color-muted);
+      margin-bottom: 48px;
+    }
+
+    .pp-hero__meta span {
+      display:      inline-block;
+      margin-right: 24px;
+    }
+
+    /* Divisore decorativo */
+    .pp-divider {
+      border:     none;
+      border-top: 1px solid var(--color-border);
+      margin:     0;
+    }
+
+    /* Layout principale — indice + contenuto */
+    .pp-layout {
+      max-width: var(--container-max);
+      margin:    0 auto;
+      padding:   clamp(40px, 6vw, 72px) clamp(20px, 5vw, 40px);
+      display:   grid;
+      grid-template-columns: 220px 1fr;
+      gap:       64px;
+      align-items: start;
+    }
+
+    /* ---- Indice laterale ---- */
+    .pp-index {
+      position:  sticky;
+      top:       80px;   /* distanza dalla navbar sticky */
+      list-style: none;
+    }
+
+    .pp-index__title {
+      font-size:      0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color:          var(--color-muted);
+      margin-bottom:  16px;
+    }
+
+    .pp-index li { margin-bottom: 0; }
+
+    .pp-index a {
+      display:     block;
+      font-size:   0.82rem;
+      color:       var(--color-muted);
+      padding:     7px 0 7px 12px;
+      border-left: 2px solid var(--color-border);
+      transition:  color var(--transition), border-color var(--transition);
+      line-height: 1.4;
+    }
+
+    .pp-index a:hover,
+    .pp-index a.active {
+      color:        var(--color-text);
+      border-color: var(--color-mint-deep);
+    }
+
+    /* ---- Contenuto ---- */
+    .pp-content { min-width: 0; }   /* evita overflow in grid */
+
+    /* Sezione */
+    .pp-section {
+      margin-bottom: 56px;
+      scroll-margin-top: 80px;   /* compensa la navbar sticky */
+    }
+
+    .pp-section:last-child { margin-bottom: 0; }
+
+    /* Numero + titolo sezione */
+    .pp-section__header {
+      display:     flex;
+      align-items: baseline;
+      gap:         16px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .pp-section__num {
+      font-family: var(--font-display);
+      font-size:   1.4rem;
+      color:       var(--color-border);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .pp-section__title {
+      font-family: var(--font-display);
+      font-size:   clamp(1.2rem, 2.5vw, 1.6rem);
+      font-weight: 400;
+      color:       var(--color-ink);
+      line-height: 1.2;
+    }
+
+    /* Corpo testo */
+    .pp-content p {
+      font-size:     0.97rem;
+      line-height:   1.85;
+      color:         var(--color-text);
+      margin-bottom: 16px;
+    }
+
+    .pp-content p:last-child { margin-bottom: 0; }
+
+    /* Elenchi */
+    .pp-content ul,
+    .pp-content ol {
+      margin:      12px 0 16px 20px;
+      font-size:   0.97rem;
+      line-height: 1.8;
+      color:       var(--color-text);
+    }
+
+    .pp-content li { margin-bottom: 6px; }
+
+    /* Box evidenziato — per informazioni importanti */
+    .pp-highlight {
+      padding:     20px 24px;
+      background:  var(--color-surface);
+      border-left: 3px solid var(--color-mint-deep);
+      margin:      20px 0;
+      font-size:   0.93rem;
+      line-height: 1.75;
+      color:       var(--color-text);
+    }
+
+    /* Tabella diritti */
+    .pp-table {
+      width:           100%;
+      border-collapse: collapse;
+      font-size:       0.9rem;
+      margin:          20px 0;
+    }
+
+    .pp-table th {
+      text-align:     left;
+      padding:        10px 14px;
+      background:     var(--color-surface);
+      border-bottom:  2px solid var(--color-border);
+      font-family:    var(--font-body);
+      font-weight:    500;
+      font-size:      0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color:          var(--color-muted);
+    }
+
+    .pp-table td {
+      padding:       10px 14px;
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: top;
+      line-height:   1.6;
+    }
+
+    .pp-table tr:last-child td { border-bottom: none; }
+
+    /* Link nel testo */
+    .pp-content a {
+      color:         var(--color-mint-deep);
+      border-bottom: 1px solid transparent;
+      transition:    border-color var(--transition);
+    }
+
+    .pp-content a:hover { border-color: var(--color-mint-deep); }
+
+    /* Pulsante "Torna al sito" */
+    .pp-back {
+      display:        inline-flex;
+      align-items:    center;
+      gap:            8px;
+      font-size:      0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color:          var(--color-muted);
+      margin-bottom:  32px;
+      transition:     color var(--transition);
+    }
+
+    .pp-back:hover { color: var(--color-text); }
+
+    .pp-back svg {
+      width:  14px;
+      height: 14px;
+      stroke: currentColor;
+      fill:   none;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 768px) {
+      /* Su mobile l'indice scompare — la pagina è lineare */
+      .pp-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 36px;
+      }
+
+      .pp-index { display: none; }
+
+      .pp-table { font-size: 0.82rem; }
+      .pp-table th,
+      .pp-table td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================
+       NAVIGAZIONE — identica al sito principale
+  ================================================================ -->
+  <nav class="nav" role="navigation" aria-label="Navigazione principale">
+    <div class="nav__inner">
+
+      <a href="index.html" class="nav__brand">
+        <img class="nav__logomark" src="assets/logo-navbar.png" alt="Logo Luna Franconi" />
+        Luna Franconi
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Apri menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__links" id="navLinks" role="list">
+        <li><a href="index.html#chi-sono">Chi sono</a></li>
+        <li><a href="index.html#ambiti">Ambiti</a></li>
+        <li><a href="index.html#studio">Studio</a></li>
+        <li><a href="index.html#contatti">Contatti</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ================================================================
+       INTESTAZIONE PAGINA
+  ================================================================ -->
+  <div class="pp-hero container">
+    <a href="index.html" class="pp-back">
+      <!-- Freccia sinistra -->
+      <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M5 12l7 7M5 12l7-7"/>
+      </svg>
+      Torna al sito
+    </a>
+
+    <span class="pp-hero__label">Documento legale</span>
+    <h1 class="pp-hero__title">Privacy Policy</h1>
+    <p class="pp-hero__meta">
+      <!-- ✏️ Aggiorna le date quando modifichi il documento -->
+      <span>Versione 1.0</span>
+      <span>Data: 13 maggio 2026</span>
+      <span>Ultimo aggiornamento: 13 maggio 2026</span>
+    </p>
+  </div>
+
+  <hr class="pp-divider" />
+
+
+  <!-- ================================================================
+       CORPO PRINCIPALE — indice + contenuto
+  ================================================================ -->
+  <div class="pp-layout">
+
+    <!-- Indice laterale (desktop) -->
+    <nav aria-label="Indice del documento">
+      <p class="pp-index__title">Indice</p>
+      <ol class="pp-index" id="ppIndex">
+        <li><a href="#s1">1. Titolare del trattamento</a></li>
+        <li><a href="#s2">2. Dati raccolti</a></li>
+        <li><a href="#s3">3. Finalità e base giuridica</a></li>
+        <li><a href="#s4">4. Dati particolari sulla salute</a></li>
+        <li><a href="#s5">5. Conservazione dei dati</a></li>
+        <li><a href="#s6">6. Comunicazione a terzi</a></li>
+        <li><a href="#s7">7. I tuoi diritti</a></li>
+        <li><a href="#s8">8. Cookie</a></li>
+        <li><a href="#s9">9. Modifiche all'informativa</a></li>
+        <li><a href="#s10">10. Contatti</a></li>
+      </ol>
+    </nav>
+
+
+    <!-- Contenuto -->
+    <main class="pp-content" id="ppContent">
+
+      <div class="pp-highlight">
+        La presente informativa è redatta ai sensi dell'art. 13 del
+        <strong>Regolamento UE 2016/679 (GDPR)</strong> e del
+        <strong>D.Lgs. 196/2003</strong> (Codice in materia di protezione dei dati personali),
+        come modificato dal D.Lgs. 101/2018. Ti invitiamo a leggerla con attenzione
+        prima di compilare qualsiasi modulo presente sul sito.
+      </div>
+
+
+      <!-- 1 — Titolare -->
+      <section class="pp-section" id="s1">
+        <div class="pp-section__header">
+          <span class="pp-section__num">01</span>
+          <h2 class="pp-section__title">Titolare del trattamento</h2>
+        </div>
+
+        <p>
+          Il titolare del trattamento dei dati personali raccolti tramite questo sito è:
+        </p>
+
+        <!-- ✏️ Compila con i dati reali -->
+        <ul>
+          <li><strong>Nome e cognome:</strong> Luna Franconi</li>
+          <li><strong>Qualifica:</strong> Psicologa Clinica</li>
+          <li><strong>Indirizzo studio:</strong> Via _____________, Roma (RM)</li>
+          <li><strong>Email:</strong> <a href="mailto:lunafranconi64@gmail.com">lunafranconi64@gmail.com</a></li>
+          <li><strong>Telefono:</strong> +39 347 642 0052</li>
+          <li><strong>Ordine degli Psicologi del Lazio:</strong> N. iscrizione _________</li>
+          <li><strong>P.IVA / Codice Fiscale:</strong> _________</li>
+        </ul>
+      </section>
+
+
+      <!-- 2 — Dati raccolti -->
+      <section class="pp-section" id="s2">
+        <div class="pp-section__header">
+          <span class="pp-section__num">02</span>
+          <h2 class="pp-section__title">Dati personali raccolti</h2>
+        </div>
+
+        <p>
+          Il sito raccoglie dati personali esclusivamente attraverso il
+          <strong>form di contatto</strong>. Non sono presenti aree riservate,
+          account utente o sistemi di tracciamento avanzato.
+        </p>
+
+        <p>I dati raccolti tramite il form sono:</p>
+
+        <ul>
+          <li><strong>Nome</strong> — per identificare il mittente</li>
+          <li><strong>Indirizzo email</strong> — per rispondere alla richiesta</li>
+          <li><strong>Area tematica selezionata</strong> — per orientare la risposta</li>
+          <li><strong>Testo del messaggio</strong> — contenuto libero della richiesta</li>
+        </ul>
+
+        <p>
+          Vengono inoltre raccolti automaticamente dal server web i
+          <strong>dati di navigazione</strong> (indirizzo IP, tipo di browser,
+          pagine visitate, orario di accesso). Questi dati sono trattati
+          in forma anonima e aggregata unicamente per finalità tecniche
+          e di sicurezza, e non vengono associati agli utenti.
+        </p>
+      </section>
+
+
+      <!-- 3 — Finalità -->
+      <section class="pp-section" id="s3">
+        <div class="pp-section__header">
+          <span class="pp-section__num">03</span>
+          <h2 class="pp-section__title">Finalità e base giuridica del trattamento</h2>
+        </div>
+
+        <table class="pp-table">
+          <thead>
+            <tr>
+              <th>Finalità</th>
+              <th>Base giuridica (art. 6 GDPR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rispondere alle richieste di contatto e di informazioni</td>
+              <td>Art. 6(1)(b) — esecuzione di misure precontrattuali su richiesta dell'interessato</td>
+            </tr>
+            <tr>
+              <td>Gestione della relazione professionale (appuntamenti, comunicazioni)</td>
+              <td>Art. 6(1)(b) — esecuzione del contratto di prestazione professionale</td>
+            </tr>
+            <tr>
+              <td>Adempimento di obblighi legali (fatturazione, tenuta dei registri)</td>
+              <td>Art. 6(1)(c) — obbligo legale</td>
+            </tr>
+            <tr>
+              <td>Sicurezza del sito web e prevenzione di attività fraudolente</td>
+              <td>Art. 6(1)(f) — legittimo interesse del titolare</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          I dati non vengono in alcun modo utilizzati per finalità di
+          <strong>marketing, profilazione o comunicazioni commerciali</strong>.
+        </p>
+      </section>
+
+
+      <!-- 4 — Dati sulla salute -->
+      <section class="pp-section" id="s4">
+        <div class="pp-section__header">
+          <span class="pp-section__num">04</span>
+          <h2 class="pp-section__title">Trattamento di dati particolari relativi alla salute</h2>
+        </div>
+
+        <div class="pp-highlight">
+          <strong>Nota importante.</strong> L'attività di psicologa clinica può comportare
+          il trattamento di dati particolari ai sensi dell'art. 9 GDPR,
+          ovvero informazioni relative allo stato di salute fisica e psicologica
+          delle persone che richiedono una consulenza.
+        </div>
+
+        <p>
+          Tali dati vengono trattati esclusivamente sulla base del
+          <strong>consenso esplicito dell'interessato</strong> (art. 9(2)(a) GDPR)
+          e/o per finalità di <strong>medicina preventiva o medicina del lavoro</strong>
+          (art. 9(2)(h) GDPR), in conformità al segreto professionale previsto
+          dall'art. 28 del Codice Deontologico degli Psicologi Italiani.
+        </p>
+
+        <p>
+          I dati relativi alla salute condivisi durante i colloqui o via email
+          sono trattati con la massima riservatezza e non vengono comunicati
+          a soggetti terzi, salvo obbligo di legge o consenso esplicito dell'interessato.
+        </p>
+
+        <p>
+          Prima dell'avvio di qualsiasi percorso psicologico viene fornita
+          un'apposita informativa specifica e richiesto il consenso al
+          trattamento dei dati sensibili.
+        </p>
+      </section>
+
+
+      <!-- 5 — Conservazione -->
+      <section class="pp-section" id="s5">
+        <div class="pp-section__header">
+          <span class="pp-section__num">05</span>
+          <h2 class="pp-section__title">Conservazione dei dati</h2>
+        </div>
+
+        <table class="pp-table">
+          <thead>
+            <tr>
+              <th>Categoria di dati</th>
+              <th>Periodo di conservazione</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Messaggi del form di contatto (senza seguito professionale)</td>
+              <td>12 mesi dalla ricezione</td>
+            </tr>
+            <tr>
+              <td>Dati relativi alla relazione professionale (appuntamenti, note)</td>
+              <td>10 anni dalla conclusione del rapporto professionale, ai sensi delle linee guida dell'Ordine degli Psicologi</td>
+            </tr>
+            <tr>
+              <td>Documenti fiscali e contabili</td>
+              <td>10 anni, ai sensi dell'art. 2220 c.c.</td>
+            </tr>
+            <tr>
+              <td>Log tecnici del server web</td>
+              <td>90 giorni in forma anonima</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          Al termine del periodo indicato i dati vengono cancellati o resi
+          definitivamente anonimi, salvo obbligo di conservazione ulteriore
+          previsto dalla legge.
+        </p>
+      </section>
+
+
+      <!-- 6 — Terzi -->
+      <section class="pp-section" id="s6">
+        <div class="pp-section__header">
+          <span class="pp-section__num">06</span>
+          <h2 class="pp-section__title">Comunicazione e trasferimento a terzi</h2>
+        </div>
+
+        <p>
+          I dati personali <strong>non vengono venduti, ceduti o comunicati</strong>
+          a terzi per finalità commerciali. Possono essere condivisi unicamente con:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Fornitori di servizi tecnici</strong> (hosting, posta elettronica)
+            che agiscono in qualità di Responsabili del trattamento ai sensi
+            dell'art. 28 GDPR, vincolati da appositi accordi di riservatezza;
+          </li>
+          <li>
+            <strong>Autorità pubbliche</strong> (magistratura, forze dell'ordine)
+            nei soli casi previsti dalla legge e nei limiti strettamente necessari;
+          </li>
+          <li>
+            <strong>Professionisti sanitari</strong> (medici, specialisti)
+            esclusivamente previo consenso esplicito dell'interessato e
+            nell'interesse terapeutico dello stesso.
+          </li>
+        </ul>
+
+        <p>
+          I dati non vengono trasferiti verso Paesi al di fuori dell'Unione
+          Europea o dello Spazio Economico Europeo, salvo che il Paese destinatario
+          garantisca un livello di protezione adeguato ai sensi degli artt. 45-46 GDPR.
+        </p>
+      </section>
+
+
+      <!-- 7 — Diritti -->
+      <section class="pp-section" id="s7">
+        <div class="pp-section__header">
+          <span class="pp-section__num">07</span>
+          <h2 class="pp-section__title">I tuoi diritti</h2>
+        </div>
+
+        <p>
+          Ai sensi degli artt. 15–22 del GDPR, hai il diritto di:
+        </p>
+
+        <table class="pp-table">
+          <thead>
+            <tr>
+              <th>Diritto</th>
+              <th>Cosa puoi fare</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Accesso</strong> (art. 15)</td>
+              <td>Ottenere conferma del trattamento e una copia dei tuoi dati</td>
+            </tr>
+            <tr>
+              <td><strong>Rettifica</strong> (art. 16)</td>
+              <td>Correggere dati inesatti o incompleti</td>
+            </tr>
+            <tr>
+              <td><strong>Cancellazione</strong> (art. 17)</td>
+              <td>Richiedere la cancellazione dei dati ("diritto all'oblio"), salvo obblighi legali di conservazione</td>
+            </tr>
+            <tr>
+              <td><strong>Limitazione</strong> (art. 18)</td>
+              <td>Chiedere la sospensione del trattamento in determinati casi</td>
+            </tr>
+            <tr>
+              <td><strong>Portabilità</strong> (art. 20)</td>
+              <td>Ricevere i dati in formato strutturato e leggibile da macchina</td>
+            </tr>
+            <tr>
+              <td><strong>Opposizione</strong> (art. 21)</td>
+              <td>Opporti al trattamento per motivi legittimi</td>
+            </tr>
+            <tr>
+              <td><strong>Revoca del consenso</strong> (art. 7)</td>
+              <td>Revocare in qualsiasi momento il consenso prestato, senza pregiudizio per la liceità del trattamento precedente</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          Per esercitare i tuoi diritti scrivi a
+          <a href="mailto:lunafranconi64@gmail.com">lunafranconi64@gmail.com</a>.
+          Riceverai risposta entro <strong>30 giorni</strong> dalla ricezione della richiesta
+          (art. 12(3) GDPR).
+        </p>
+
+        <p>
+          Hai inoltre il diritto di proporre <strong>reclamo al Garante per la
+          protezione dei dati personali</strong>
+          (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>),
+          qualora ritenga che il trattamento dei tuoi dati violi il GDPR.
+        </p>
+      </section>
+
+
+      <!-- 8 — Cookie -->
+      <section class="pp-section" id="s8">
+        <div class="pp-section__header">
+          <span class="pp-section__num">08</span>
+          <h2 class="pp-section__title">Cookie e tecnologie di tracciamento</h2>
+        </div>
+
+        <p>
+          Il sito utilizza esclusivamente <strong>cookie tecnici di sessione</strong>,
+          strettamente necessari al funzionamento delle pagine web. Non vengono
+          installati cookie di profilazione, cookie di terze parti a scopo
+          pubblicitario né sistemi di analisi del comportamento degli utenti
+          (es. Google Analytics).
+        </p>
+
+        <p>
+          I font tipografici sono caricati tramite
+          <strong>Google Fonts API</strong>. Questa operazione può comportare
+          la trasmissione dell'indirizzo IP al server di Google al momento
+          del caricamento della pagina. Per maggiori informazioni consulta la
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
+            Privacy Policy di Google
+          </a>.
+        </p>
+
+        <p>
+          Ai sensi del Provvedimento del Garante dell'8 maggio 2014 e delle
+          Linee guida sui cookie del 10 giugno 2021, l'uso dei soli cookie
+          tecnici non richiede il consenso dell'utente.
+        </p>
+      </section>
+
+
+      <!-- 9 — Modifiche -->
+      <section class="pp-section" id="s9">
+        <div class="pp-section__header">
+          <span class="pp-section__num">09</span>
+          <h2 class="pp-section__title">Modifiche all'informativa</h2>
+        </div>
+
+        <p>
+          La presente informativa può essere aggiornata periodicamente per
+          recepire modifiche normative o cambiamenti nelle modalità di
+          trattamento dei dati. Le versioni aggiornate saranno pubblicate
+          su questa pagina con indicazione della data di revisione.
+        </p>
+
+        <p>
+          <!-- ✏️ Aggiorna le date quando modifichi il documento -->
+          <strong>Prima versione:</strong> 13 maggio 2026.<br>
+          <strong>Ultimo aggiornamento:</strong> 13 maggio 2026.
+        </p>
+      </section>
+
+
+      <!-- 10 — Contatti -->
+      <section class="pp-section" id="s10">
+        <div class="pp-section__header">
+          <span class="pp-section__num">10</span>
+          <h2 class="pp-section__title">Contatti per la privacy</h2>
+        </div>
+
+        <p>
+          Per qualsiasi domanda relativa al trattamento dei tuoi dati personali
+          o per esercitare i diritti di cui alla sezione 7, puoi contattarmi:
+        </p>
+
+        <ul>
+          <!-- ✏️ Verifica e aggiorna i riferimenti -->
+          <li><strong>Email:</strong> <a href="mailto:lunafranconi64@gmail.com">lunafranconi64@gmail.com</a></li>
+          <li><strong>Telefono:</strong> +39 347 642 0052</li>
+          <li><strong>Indirizzo:</strong> Via _____________, Roma (RM)</li>
+        </ul>
+
+        <div class="pp-highlight">
+          Se hai dubbi o preoccupazioni riguardo al trattamento dei tuoi dati,
+          ti incoraggiamo a contattarci prima di presentare un reclamo al Garante:
+          saremo lieti di risponderti e, se necessario, correggere qualsiasi
+          eventuale problema.
+        </div>
+
+        <p style="margin-top: 32px;">
+          <a href="index.html" class="btn">← Torna al sito</a>
+        </p>
+      </section>
+
+    </main><!-- fine .pp-content -->
+  </div><!-- fine .pp-layout -->
+
+
+  <!-- ================================================================
+       FOOTER — identico al sito principale
+  ================================================================ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__logo">Luna Franconi</div>
+      <p class="footer__copy">
+        Psicologa Clinica — Iscritta all'Ordine degli Psicologi del Lazio<br>
+        N. iscrizione: _________ — P.IVA: _________<br>
+        &copy; <span id="currentYear"></span> Luna Franconi. Tutti i diritti riservati.
+      </p>
+    </div>
+  </footer>
+
+
+  <script>
+    // Anno nel footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Hamburger menu (stesso comportamento del sito principale)
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+
+    // Evidenzia la voce dell'indice corrispondente alla sezione visibile
+    const sections = document.querySelectorAll('.pp-section');
+    const indexLinks = document.querySelectorAll('#ppIndex a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Rimuovi .active da tutti i link
+          indexLinks.forEach(l => l.classList.remove('active'));
+          // Aggiungi .active al link corrispondente alla sezione visibile
+          const activeLink = document.querySelector(`#ppIndex a[href="#${entry.target.id}"]`);
+          if (activeLink) activeLink.classList.add('active');
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -70% 0px',  // attiva quando la sezione è circa a metà schermo
+    });
+
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+
+</body>
+</html>

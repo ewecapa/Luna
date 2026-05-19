@@ -1,0 +1,767 @@
+/* ================================================================
+   STYLE.CSS — Luna Franconi, Psicologa Clinica
+   ================================================================
+   INDICE:
+   1.  Variabili CSS (colori, font, spaziature)
+   2.  Reset & base
+   3.  Navigazione
+   4.  Layout helper (.container)
+   5.  Hero
+   6.  Sezioni generiche
+   7.  Chi sono (bio + formazione)
+   8.  Ambiti di intervento (card grid)
+   9.  Citazione
+   10. Studio (mappa)
+   11. Contatti (form)
+   12. Footer
+   13. Animazioni fade-in
+   14. Responsive (4 breakpoint)
+================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. VARIABILI CSS
+   Modifica qui colori, font e spaziature — si propagano ovunque.
+---------------------------------------------------------------- */
+:root {
+  /* Palette ispirata al biglietto da visita */
+  --color-bg:        #faf9f6;   /* bianco caldo — sfondo principale     */
+  --color-surface:   #f2efe9;   /* sfondo sezioni alternate             */
+  --color-mint:      #b8e6c1;   /* verde menta — hover card             */
+  --color-mint-deep: #4a8f5a;   /* verde menta scuro — accenti, label   */
+  --color-peach:     #f0d4b4;   /* pesca — accento caldo                */
+  --color-ink:       #1e0f08;   /* quasi-nero marrone — titoli          */
+  --color-text:      #241a16;   /* testo principale                     */
+  --color-muted:     #4a3d38;   /* testo secondario (contrasto 4.5:1+)  */
+  --color-border:    #ccc4b8;   /* bordi                                */
+
+  /* Tipografia */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Jost', system-ui, sans-serif;
+
+  /* Spaziature */
+  --section-padding: clamp(60px, 8vw, 120px);
+  --container-max:   900px;
+
+  /* Transizioni */
+  --transition: 0.3s ease;
+}
+
+
+/* ----------------------------------------------------------------
+   2. RESET & BASE
+---------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin:  0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family:      var(--font-body);
+  background-color: var(--color-bg);
+  color:            var(--color-text);
+  line-height:      1.75;
+  font-weight:      400;
+  font-size:        1.02rem;
+}
+
+img { max-width: 100%; display: block; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+
+/* ----------------------------------------------------------------
+   3. NAVIGAZIONE — sticky in alto
+---------------------------------------------------------------- */
+.nav {
+  position:      sticky;
+  top:           0;
+  z-index:       100;
+  background:    rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  padding:       0 clamp(20px, 5vw, 60px);
+}
+
+.nav__inner {
+  max-width:       var(--container-max);
+  margin:          0 auto;
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  height:          60px;
+}
+
+/* Brand: logo + nome affiancati */
+.nav__brand {
+  font-family:    var(--font-display);
+  font-size:      1.1rem;
+  font-weight:    400;
+  letter-spacing: 0.05em;
+  display:        flex;
+  align-items:    center;
+  gap:            10px;
+}
+
+/*
+   ✏️ DIMENSIONI LOGO NAVBAR
+   Cambia `height` per ingrandire/ridurre il logo.
+   1em = stessa altezza del testo; 2em = doppio; oppure un valore fisso (es. 28px).
+*/
+.nav__logomark {
+  height:         3em;
+  width:          auto;
+  display:        block;
+  mix-blend-mode: multiply;  /* rimuove sfondo bianco del JPEG */
+  opacity:        0.85;
+}
+
+/* Voci di menu */
+.nav__links {
+  display:    flex;
+  gap:        32px;
+  list-style: none;
+}
+
+.nav__links a {
+  font-size:      0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color:          var(--color-muted);
+}
+
+.nav__links a:hover { color: var(--color-text); }
+
+/* Hamburger — visibile solo su mobile */
+.nav__toggle {
+  display:    none;
+  background: none;
+  border:     none;
+  cursor:     pointer;
+  padding:    8px;
+}
+
+.nav__toggle span {
+  display:    block;
+  width:      22px;
+  height:     1.5px;
+  background: var(--color-text);
+  margin:     5px 0;
+  transition: var(--transition);
+}
+
+
+/* ----------------------------------------------------------------
+   4. LAYOUT HELPER
+   Contenitore centrato riutilizzato in tutte le sezioni.
+---------------------------------------------------------------- */
+.container {
+  max-width: var(--container-max);
+  margin:    0 auto;
+  padding:   0 clamp(20px, 5vw, 40px);
+}
+
+
+/* ----------------------------------------------------------------
+   5. HERO — prima sezione "above the fold"
+---------------------------------------------------------------- */
+.hero {
+  min-height:           92vh;
+  display:              grid;
+  grid-template-columns: 1fr auto;   /* testo | logo */
+  align-items:          center;
+  gap:                  40px;
+  padding:              var(--section-padding) clamp(20px, 5vw, 60px);
+  max-width:            var(--container-max);
+  margin:               0 auto;
+  position:             relative;
+}
+
+/* Blob decorativi in background */
+.hero::before,
+.hero::after {
+  content:        '';
+  position:       fixed;
+  border-radius:  50%;
+  filter:         blur(80px);
+  opacity:        0.35;
+  pointer-events: none;
+  z-index:        -1;
+}
+.hero::before {
+  width:      400px;
+  height:     400px;
+  background: var(--color-mint);
+  top:        -100px;
+  right:      -100px;
+}
+.hero::after {
+  width:      350px;
+  height:     350px;
+  background: var(--color-peach);
+  bottom:     0;
+  left:       -80px;
+}
+
+.hero__text { max-width: 520px; }
+
+.hero__eyebrow {
+  font-family:    var(--font-body);
+  font-size:      0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color:          var(--color-muted);
+  margin-bottom:  16px;
+}
+
+.hero__name {
+  font-family:   var(--font-display);
+  font-size:     clamp(3rem, 6vw, 5rem);
+  font-weight:   300;
+  line-height:   1.05;
+  color:         var(--color-ink);
+  margin-bottom: 8px;
+}
+
+.hero__title {
+  font-family:    var(--font-display);
+  font-size:      clamp(1rem, 2vw, 1.3rem);
+  font-weight:    400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color:          var(--color-muted);
+  margin-bottom:  28px;
+}
+
+.hero__tagline {
+  font-size:     1rem;
+  color:         var(--color-muted);
+  max-width:     380px;
+  line-height:   1.8;
+  margin-bottom: 40px;
+}
+
+/*
+   ✏️ DIMENSIONI IMMAGINE HERO
+   clamp(min, preferito, max):
+   - min:       140px — mai più piccola
+   - preferito: 18vw  — proporzionale alla larghezza schermo
+   - max:       220px — mai più grande
+   Modifica questi tre valori per ridimensionare.
+*/
+.hero__logo {
+  width:   clamp(140px, 18vw, 220px);
+  opacity: 0.9;
+}
+
+/* CTA */
+.btn {
+  display:        inline-block;
+  padding:        12px 32px;
+  border:         1px solid var(--color-ink);
+  font-family:    var(--font-body);
+  font-size:      0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color:          var(--color-ink);
+  transition:     background var(--transition), color var(--transition);
+}
+
+.btn:hover {
+  background: var(--color-ink);
+  color:      var(--color-bg);
+}
+
+
+/* ----------------------------------------------------------------
+   6. SEZIONI GENERICHE
+---------------------------------------------------------------- */
+.section {
+  padding: var(--section-padding) clamp(20px, 5vw, 40px);
+}
+
+.section--alt { background: var(--color-surface); }
+
+.section__header { margin-bottom: 48px; }
+
+.section__label {
+  display:        block;
+  font-size:      0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color:          var(--color-mint-deep);
+  margin-bottom:  12px;
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size:   clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.2;
+  color:       var(--color-ink);
+}
+
+.section__title em {
+  font-style: italic;
+  color:      var(--color-mint-deep);
+}
+
+
+/* ----------------------------------------------------------------
+   7. CHI SONO
+---------------------------------------------------------------- */
+.bio__grid {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   60px;
+  align-items:           start;
+}
+
+.bio__text p {
+  margin-bottom: 20px;
+  font-size:     1rem;
+  line-height:   1.85;
+}
+
+.bio__education { list-style: none; }
+
+.bio__education li {
+  padding:               16px 0;
+  border-bottom:         1px solid var(--color-border);
+  display:               grid;
+  grid-template-columns: 70px 1fr;
+  gap:                   16px;
+  align-items:           start;
+}
+
+.bio__year {
+  font-family: var(--font-display);
+  font-size:   0.9rem;
+  color:       var(--color-muted);
+  padding-top: 2px;
+}
+
+.bio__degree { font-size: 1rem;   line-height: 1.5; }
+.bio__school { font-size: 0.85rem; color: var(--color-muted); margin-top: 2px; }
+
+
+/* ----------------------------------------------------------------
+   8. AMBITI DI INTERVENTO
+---------------------------------------------------------------- */
+.areas__grid {
+  display:               grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap:                   1px;
+  background:            var(--color-border);
+  border:                1px solid var(--color-border);
+}
+
+.area-card {
+  background: var(--color-bg);
+  padding:    32px 28px;
+  transition: background var(--transition);
+}
+
+.area-card:hover { background: var(--color-mint); }
+
+.area-card__num {
+  font-family:   var(--font-display);
+  font-size:     2rem;
+  color:         var(--color-border);
+  line-height:   1;
+  margin-bottom: 16px;
+}
+
+.area-card__title {
+  font-family:   var(--font-display);
+  font-size:     1.15rem;
+  font-weight:   500;
+  margin-bottom: 10px;
+}
+
+.area-card__desc {
+  font-size:   0.92rem;
+  color:       var(--color-muted);
+  line-height: 1.7;
+}
+
+
+/* ----------------------------------------------------------------
+   9. CITAZIONE
+---------------------------------------------------------------- */
+.quote-section {
+  padding:    80px clamp(20px, 5vw, 40px);
+  text-align: center;
+}
+
+.quote-section blockquote {
+  font-family: var(--font-display);
+  font-size:   clamp(1.4rem, 3vw, 2rem);
+  font-weight: 300;
+  font-style:  italic;
+  color:       var(--color-ink);
+  max-width:   640px;
+  margin:      0 auto;
+  line-height: 1.5;
+}
+
+.quote-section cite {
+  display:        block;
+  margin-top:     20px;
+  font-family:    var(--font-body);
+  font-size:      0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color:          var(--color-muted);
+  font-style:     normal;
+}
+
+
+/* ----------------------------------------------------------------
+   10. STUDIO — mappa
+   ✏️ Per cambiare la mappa: vai su maps.google.com, cerca l'indirizzo,
+   clicca Condividi → Incorpora una mappa, copia il src dell'iframe
+   e incollalo in index.html nell'attributo src dell'<iframe>.
+---------------------------------------------------------------- */
+.map-container {
+  position:   relative;
+  width:      100%;
+  background: var(--color-surface);
+}
+
+.map-container iframe {
+  width:   100%;
+  height:  400px;
+  border:  none;
+  display: block;
+  filter:  grayscale(20%) contrast(95%);
+}
+
+.studio-info {
+  display:               grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap:                   32px;
+  margin-top:            48px;
+}
+
+.studio-info__label {
+  font-size:      0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color:          var(--color-muted);
+  margin-bottom:  8px;
+}
+
+.studio-info__value {
+  font-family: var(--font-display);
+  font-size:   1.1rem;
+}
+
+
+/* ----------------------------------------------------------------
+   11. CONTATTI — form + info
+---------------------------------------------------------------- */
+.contact__grid {
+  display:               grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap:                   60px;
+  align-items:           start;
+}
+
+.contact__item {
+  display:       flex;
+  gap:           16px;
+  margin-bottom: 28px;
+  align-items:   flex-start;
+}
+
+.contact__icon {
+  width:           36px;
+  height:          36px;
+  border:          1px solid var(--color-border);
+  border-radius:   50%;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+}
+
+.contact__icon svg {
+  width:  16px;
+  height: 16px;
+  stroke: var(--color-muted);
+  fill:   none;
+}
+
+.contact__item-label {
+  font-size:      0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color:          var(--color-muted);
+  margin-bottom:  4px;
+}
+
+.contact__item-value {
+  font-family: var(--font-display);
+  font-size:   1rem;
+}
+
+/* Form */
+.form__row {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   20px;
+}
+
+.form__group { margin-bottom: 20px; }
+
+.form__label {
+  display:        block;
+  font-size:      0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color:          var(--color-muted);
+  margin-bottom:  8px;
+}
+
+.form__field {
+  width:       100%;
+  padding:     12px 16px;
+  background:  var(--color-bg);
+  border:      1px solid var(--color-border);
+  font-family: var(--font-body);
+  font-size:   0.95rem;
+  font-weight: 300;
+  color:       var(--color-text);
+  outline:     none;
+  transition:  border-color var(--transition);
+  appearance:  none;
+}
+
+.form__field:focus { border-color: var(--color-mint-deep); }
+
+textarea.form__field {
+  resize:     vertical;
+  min-height: 120px;
+}
+
+select.form__field {
+  background-image:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238a7a75' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat:   no-repeat;
+  background-position: right 16px center;
+  padding-right:       40px;
+  cursor:              pointer;
+}
+
+.form__check {
+  display:       flex;
+  gap:           12px;
+  align-items:   flex-start;
+  margin-bottom: 28px;
+}
+
+.form__check input[type="checkbox"] {
+  width:        18px;
+  height:       18px;
+  flex-shrink:  0;
+  margin-top:   2px;
+  accent-color: var(--color-mint-deep);
+  cursor:       pointer;
+}
+
+.form__check label {
+  font-size:   0.85rem;
+  color:       var(--color-muted);
+  line-height: 1.6;
+}
+
+.form__check a { border-bottom: 1px solid var(--color-muted); }
+
+.form__feedback {
+  display:       none;
+  padding:       16px 20px;
+  background:    var(--color-mint);
+  border-left:   3px solid var(--color-mint-deep);
+  font-size:     0.9rem;
+  margin-bottom: 20px;
+}
+
+.form__feedback.visible { display: block; }
+
+
+/* ----------------------------------------------------------------
+   12. FOOTER
+---------------------------------------------------------------- */
+.footer {
+  padding:    40px clamp(20px, 5vw, 60px);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.footer__inner {
+  max-width:      var(--container-max);
+  margin:         0 auto;
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            16px;
+}
+
+.footer__logo {
+  font-family:    var(--font-display);
+  font-size:      1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.footer__copy {
+  font-size:   0.82rem;
+  color:       var(--color-muted);
+  line-height: 1.7;
+}
+
+
+/* ----------------------------------------------------------------
+   13. ANIMAZIONI FADE-IN
+   Gli elementi con .fade-in diventano .visible tramite
+   IntersectionObserver in main.js
+---------------------------------------------------------------- */
+.fade-in {
+  opacity:    0;
+  transform:  translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity:   1;
+  transform: translateY(0);
+}
+
+/* Ritardi scaglionati per elementi in griglia */
+.fade-in:nth-child(2) { transition-delay: 0.1s; }
+.fade-in:nth-child(3) { transition-delay: 0.2s; }
+.fade-in:nth-child(4) { transition-delay: 0.3s; }
+.fade-in:nth-child(5) { transition-delay: 0.4s; }
+.fade-in:nth-child(6) { transition-delay: 0.5s; }
+
+
+/* ================================================================
+   14. RESPONSIVE — 4 breakpoint
+   ────────────────────────────────────────────────────────────────
+   ≤  480px  telefoni piccoli (iPhone SE, Android entry-level)
+   ≤  768px  smartphone grandi, tablet portrait
+   ≤ 1024px  tablet landscape, laptop piccoli
+   ≥ 1400px  monitor full-HD, widescreen
+================================================================ */
+
+/* --- Tablet landscape / laptop piccolo (≤ 1024px) ------------- */
+@media (max-width: 1024px) {
+  .bio__grid     { gap: 40px; }
+  .contact__grid { grid-template-columns: 1fr 1.2fr; gap: 40px; }
+}
+
+/* --- Tablet portrait / smartphone grandi (≤ 768px) ------------ */
+@media (max-width: 768px) {
+
+  /* Navigazione */
+  .nav__toggle { display: block; }
+
+  .nav__links {
+    display:        none;
+    position:       absolute;
+    top:            60px;
+    left:           0;
+    width:          100%;
+    background:     var(--color-bg);
+    padding:        16px 24px 24px;
+    border-bottom:  1px solid var(--color-border);
+    flex-direction: column;
+    gap:            0;
+    box-shadow:     0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  .nav__links li              { border-bottom: 1px solid var(--color-border); }
+  .nav__links li:last-child   { border-bottom: none; }
+  .nav__links a               { display: block; padding: 14px 0; font-size: 0.9rem; }
+  .nav__links.open            { display: flex; }
+
+  /* Hero */
+  .hero {
+    grid-template-columns: 1fr;
+    text-align:            center;
+    min-height:            auto;
+    padding-top:           56px;
+    padding-bottom:        60px;
+    gap:                   32px;
+  }
+
+  .hero__logo    { width: clamp(90px, 28vw, 130px); margin: 0 auto; order: -1; }
+  .hero__text    { max-width: 100%; }
+  .hero__tagline { max-width: 100%; }
+
+  .btn { display: block; text-align: center; padding: 16px 32px; }
+
+  .hero::before  { width: 220px; height: 220px; top: -60px; right: -60px; }
+  .hero::after   { width: 200px; height: 200px; bottom: 0;  left: -60px;  }
+
+  /* Sezioni */
+  .section         { padding-top: 60px; padding-bottom: 60px; }
+  .quote-section   { padding: 52px clamp(20px, 5vw, 40px); }
+  .section__header { margin-bottom: 36px; }
+
+  /* Chi sono */
+  .bio__grid      { grid-template-columns: 1fr; gap: 40px; }
+  .bio__formation { order: 2; }
+
+  /* Mappa */
+  .map-container iframe { height: 280px; }
+  .studio-info { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 24px; }
+
+  /* Contatti */
+  .contact__grid { grid-template-columns: 1fr; gap: 40px; }
+  .contact__info { order: 2; }
+  .form__row     { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* --- Telefoni piccoli (≤ 480px) ------------------------------- */
+@media (max-width: 480px) {
+  body { font-size: 0.97rem; }
+
+  .nav  { padding: 0 16px; }
+
+  .hero {
+    padding-left:  16px;
+    padding-right: 16px;
+    padding-top:   40px;
+    gap:           24px;
+  }
+
+  .hero__name            { line-height: 1.0; }
+  .areas__grid           { grid-template-columns: 1fr; }
+  .area-card             { padding: 24px 20px; }
+  .bio__education li     { grid-template-columns: 56px 1fr; gap: 12px; }
+  .contact__icon         { width: 30px; height: 30px; }
+  .map-container iframe  { height: 240px; }
+
+  .section         { padding-top: 48px; padding-bottom: 48px; padding-left: 16px; padding-right: 16px; }
+  .quote-section   { padding: 44px 16px; }
+  .container       { padding-left: 16px; padding-right: 16px; }
+}
+
+/* --- Schermi grandi (≥ 1400px) -------------------------------- */
+@media (min-width: 1400px) {
+  :root {
+    --container-max:   1040px;
+    --section-padding: 140px;
+  }
+
+  body              { font-size: 1.05rem; }
+  .hero__logo       { width: 260px; }
+  .areas__grid      { grid-template-columns: repeat(3, 1fr); }
+}
